@@ -1,0 +1,123 @@
+@import "tailwindcss";
+
+:root {
+  --bg-deep: #05060a;
+  --bg-panel: #0a0e17;
+  --neon-cyan: #00f0ff;
+  --neon-magenta: #ff00aa;
+  --neon-lime: #b8ff00;
+  --neon-amber: #ffaa00;
+  --text-dim: #8b9cb3;
+  --scanline: rgba(0, 240, 255, 0.03);
+}
+
+@theme inline {
+  --color-bg-deep: var(--bg-deep);
+  --color-bg-panel: var(--bg-panel);
+  --color-neon-cyan: var(--neon-cyan);
+  --color-neon-magenta: var(--neon-magenta);
+  --color-neon-lime: var(--neon-lime);
+  --color-neon-amber: var(--neon-amber);
+  --color-text-dim: var(--text-dim);
+  --font-sans: var(--font-space-grotesk);
+  --font-display: var(--font-orbitron);
+}
+
+@keyframes neon-pulse {
+  0%,
+  100% {
+    filter: drop-shadow(0 0 8px color-mix(in srgb, var(--neon-cyan) 70%, transparent));
+    opacity: 1;
+  }
+  50% {
+    filter: drop-shadow(0 0 16px color-mix(in srgb, var(--neon-magenta) 60%, transparent));
+    opacity: 0.92;
+  }
+}
+
+@keyframes border-glow {
+  0%,
+  100% {
+    box-shadow:
+      0 0 20px color-mix(in srgb, var(--neon-cyan) 25%, transparent),
+      inset 0 0 40px color-mix(in srgb, var(--neon-magenta) 8%, transparent);
+  }
+  50% {
+    box-shadow:
+      0 0 28px color-mix(in srgb, var(--neon-magenta) 30%, transparent),
+      inset 0 0 50px color-mix(in srgb, var(--neon-cyan) 10%, transparent);
+  }
+}
+
+@keyframes scan-drift {
+  0% {
+    transform: translateY(0);
+  }
+  100% {
+    transform: translateY(8px);
+  }
+}
+
+@keyframes grid-pulse {
+  0%,
+  100% {
+    opacity: 0.4;
+  }
+  50% {
+    opacity: 0.65;
+  }
+}
+
+body {
+  background: var(--bg-deep);
+  color: #e8f4ff;
+  font-family: var(--font-space-grotesk), system-ui, sans-serif;
+  min-height: 100dvh;
+}
+
+.neon-frame {
+  animation: border-glow 6s ease-in-out infinite;
+}
+
+.neon-text-pulse {
+  animation: neon-pulse 5s ease-in-out infinite;
+}
+
+.perspective-grid {
+  background-image:
+    radial-gradient(
+      ellipse 120% 80% at 50% 100%,
+      color-mix(in srgb, var(--neon-magenta) 12%, transparent) 0%,
+      transparent 55%
+    ),
+    linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--neon-cyan) 8%, transparent) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      color-mix(in srgb, var(--neon-cyan) 6%, transparent) 1px,
+      transparent 1px
+    );
+  background-size:
+    100% 100%,
+    24px 24px,
+    24px 24px;
+  animation: grid-pulse 10s ease-in-out infinite;
+}
+
+.scanlines::after {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    var(--scanline) 2px,
+    var(--scanline) 3px
+  );
+  opacity: 0.35;
+  animation: scan-drift 12s linear infinite;
+}
